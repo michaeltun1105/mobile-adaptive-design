@@ -32,4 +32,4 @@ Games have separate large-screen rules (companion post).
 - Foldable with **1:1 inner** display (e.g. Pixel 11 Pro Fold, Galaxy Z Fold8 Ultra): ≥ 1 unfolded inner screenshot at **1:1**.
 - Foldable with **4:3 inner** display (e.g. Galaxy Z Fold8): ≥ 1 unfolded inner at **4:3** and ≥ 1 folded **outer portrait at 10:16**; 16:10 landscape optional.
 - Phone landscape **16:9** optional, besides portrait 9:16. Emulator captures of the 1:1 and 4:3 foldables are compliant.
-- Building these marketing images: skill **build-store-screenshots**.
+- These are store-listing images (marketing), separate from this skill's screens — reuse the Medium/Expanded designs as their source.
