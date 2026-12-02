@@ -18,6 +18,7 @@ Reply in the person's language (the team mostly writes Vietnamese), plain words 
 | `references/components.md` | Importing kit components (keys), text styles, **icon policy** |
 | `references/m3-components.md` | Choosing or configuring any M3 component: what replaces deprecated ones, counts and limits (actions, destinations, tabs, chips), placement per breakpoint, required labels, accessibility rules |
 | `references/m3-styles.md` | Colour-role choice for custom parts, emphasized type, shape scale, elevation levels, icon sizes/targets, motion/transition notes for handoff |
+| `references/play-adaptive-quality.md` | Every review: Google Play's adaptive tiers (Tier 3 mandatory from April 2027, Tier 2/1 for the Large Screen Badge), API 37 rules, foldable store-screenshot rules |
 | `references/pitfalls.md` | Before the first `use_figma` write of a session, and whenever something renders wrong |
 | `references/sources.md` | When a rule is questioned or a case isn't covered — re-read the Google source |
 | `scripts/…` | Reuse instead of rewriting (see *Scripts*) |
@@ -43,9 +44,10 @@ For a small follow-up ("fix spacing", "đổi icon") read only the file that cov
 - Stretch risk at 600/905 (buttons, inputs, single cards, lines > 60 characters) → max width, column span or reflow.
 - Canonical fit (list-detail, feed, supporting pane, single column) and why; keep the phone hierarchy. Build Compact, Medium, Expanded by default; Large/Extra-large only if asked (desktop/web). Ask about RTL only if the product ships an RTL language.
 - Navigation: bar → rail at Medium single-pane / Expanded; panes per breakpoint; bottom sheet → menu and full-screen dialog → basic dialog at Medium+; reachability (top 25%); CTAs in their content's pane; hinge clear.
+- **Google Play tier** (`references/play-adaptive-quality.md`): does the design reach Tier 3 (fills every window, state kept, split screen), Tier 2 (multi-pane, nothing stretched, focus/hover/keyboard/stylus states), Tier 1 (tabletop/book posture, PiP, multi-instance — only for apps where it fits)? Portrait-locked or fixed-size screens are a blocker (API 37).
 - Edge-to-edge; accessibility (targets ≥ 48, body ≥ 12sp, contrast 4.5:1 / 3:1); **text scaling** risks (skill **check-accessibility**, `references/text-scaling.md`); images (crop, upscale, subject, scrim); icons are Material Symbols if the system says so; auto layout; Expressive fit (Toolbar, Button group, Split button / FAB, Loading indicator; 1–2 hero moments max).
 
-**Report:** one-line verdict · **Lỗi nghiêm trọng** (numbered, with numbers, fix, source tag) · **Cần chỉnh** · **Đã ổn**. If something blocks the build, ask at most 2 questions (recommended option first) and wait; "làm thử" → take the recommended option and say which.
+**Report:** one-line verdict incl. **Play tier reached now and what Tier 2 needs** · **Lỗi nghiêm trọng** (numbered, with numbers, fix, source tag) · **Cần chỉnh** · **Đã ổn**. If something blocks the build, ask at most 2 questions (recommended option first) and wait; "làm thử" → take the recommended option and say which.
 
 ## Phase 2 — Build (M3 kit components, auto layout)
 Keep M3 instances linked; never hand-draw a bar, rail, button or sheet; clone the team's own content so styles and variables stay linked; no device bezel. Read `references/components.md` (keys, icon policy) and `references/pitfalls.md` first.
@@ -59,13 +61,14 @@ Keep M3 instances linked; never hand-draw a bar, rail, button or sheet; clone th
 7. **Expressive pass:** mapped Expressive swaps, emphasized key headline/number, brightest surface for the main pane; list every Expressive change in the report.
 8. **Theme pass** (kit purple still visible, or asked): apply the saved theme (`scripts/apply-theme.js`); never hand-paint kit surfaces when a theme exists.
 9. **Contrast audit** (always after theming or brand overrides): `scripts/contrast-audit.js` (rules in the **check-accessibility** skill); fix by role, report checked / fixed / exempt / needs decision.
-10. **Fold guide** on two-pane screens: 1-wide red line at the centre, opacity 0.35, locked, `_Guide · Fold (hide before export)`, hidden when done.
+10. **Tier 2 states** (when targeting the badge): add focus and hover variants for the main interactive items on one Expanded screen and list keyboard shortcuts; **Tier 1 postures** only if asked or the app is media/camera/reading: tabletop (content top half, controls bottom) and book frames.
+11. **Fold guide** on two-pane screens: 1-wide red line at the centre, opacity 0.35, locked, `_Guide · Fold (hide before export)`, hidden when done.
 
 ## Verify
 Screenshot each new screen once (small). Compact: nav bar only on top-level screens, up arrow on child screens, margins 16, bottom sheets for supplemental selection, nothing truncated at 360. Medium/Expanded: rail linked with the same selection; margins/spacers 24; split spacer centred; nothing essential in the top 25%; nothing stretched; CTAs in their pane; nothing on the hinge; system bars present; targets ≥ 48; contrast audit passed or reported; **200% text check** on the key Compact screens (`scripts/text-scale-check.js`); nothing clipped, truncated or mirrored (`scripts/helpers.js` → `mirrorCheck`); fold guide hidden. Fix with targeted edits; re-screenshot only what changed.
 
 ## Final report
-Where the Section is (original untouched) · per screen: layout and why, navigation mapping, what reflowed/revealed/changed, image crop rule · issues with numbers and decisions to confirm · system used or created (theme source/variant/modes/overrides, type scale, icons) · contrast audit and 200% text results · Expressive changes · icons created and the icon frame · kit keys used · developer handoff (switch by breakpoint not device; Compose list-detail / supporting-pane / navigation-suite scaffolds; edge-to-edge `WindowInsets`; max widths; hinge-aware split; never portrait-locked; sp for text and line height, `heightIn(min)`; generated `Color.kt`/`Theme.kt` if asked) · hidden fold guide · one next-step offer.
+Where the Section is (original untouched) · per screen: layout and why, navigation mapping, what reflowed/revealed/changed, image crop rule · **Play adaptive tier** (now / after this design, deadlines April 2027 Tier 3 + foldable screenshots, August 2027 API 37) · issues with numbers and decisions to confirm · system used or created (theme source/variant/modes/overrides, type scale, icons) · contrast audit and 200% text results · Expressive changes · icons created and the icon frame · kit keys used · developer handoff (switch by breakpoint not device; Compose list-detail / supporting-pane / navigation-suite scaffolds; edge-to-edge `WindowInsets`; max widths; hinge-aware split; never portrait-locked; sp for text and line height, `heightIn(min)`; generated `Color.kt`/`Theme.kt` if asked) · hidden fold guide · one next-step offer.
 
 ## Scripts (reuse; edit only the PARAMS block — copies of the plugin's `shared/scripts`)
 | Script | Does |

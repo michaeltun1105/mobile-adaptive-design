@@ -14,6 +14,7 @@ Bộ công cụ cho Claude làm việc với thiết kế mobile trong Figma: d�
 | `convert-ios-to-android` | Chỉ chuyển màn iPhone sang Android điện thoại | "chuyển màn iOS này sang Android <link>" |
 | `build-android-car` | Đưa app lên màn hình xe (Android Auto / Android Automotive): xét nhóm app được phép, lên luồng ≤ 5 bước, dựng màn từ bộ Car App Templates | "làm bản Android Auto cho app này <link>" |
 | `build-carplay` | Đưa app iPhone lên Apple CarPlay: chọn nhóm app (entitlement), lên luồng theo giới hạn độ sâu của nhóm, dựng màn tham khảo sáng/tối và widget trên xe | "làm bản CarPlay cho app này <link>" |
+| `build-store-screenshots` | Ảnh App Store / Google Play: nghiên cứu nhóm app, storyboard + câu chữ, concept (có thể dùng ảnh nền Figma AI), dựng bộ ảnh sửa được trong Figma đúng cỡ store — gồm ảnh máy gập bắt buộc trên Play từ 4/2027 | "làm ảnh App Store cho app này <link>" |
 | `check-accessibility` | Kiểm tra tương phản, chữ phóng to, vùng chạm, màu/chữ chưa gắn biến | "kiểm tra accessibility <link>" |
 
 Có thể gõ lệnh (ví dụ `/mobile-design:check-accessibility <link>`) hoặc nhắn bình thường — Claude tự chọn skill.

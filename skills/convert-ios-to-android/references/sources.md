@@ -22,6 +22,8 @@ Android mobile design guides (base `https://developer.android.com/design/ui/mobi
 Other sources:
 | Tag | Source | Where |
 |---|---|---|
+| PLAYAQ | Google Play adaptive quality standards (2026-11-18): Tier 3 mandatory April 2027, badges, API 37, foldable screenshots — summarised in `play-adaptive-quality.md` | https://developer.android.com/blog/posts/google-play-adaptive-quality-standards |
+| AQG | Adaptive app quality guidelines (tier checklist) | https://developer.android.com/docs/quality-guidelines/adaptive-app-quality |
 | WSC | Use window size classes | https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes |
 | LABC | Codelab — Design an Adaptive Layout with Material Design | https://developer.android.com/codelabs/adaptive-material-guidance |
 | KIT | Figma — Material 3 Design Kit (team copy). Page "Examples" (`Examples/Layout grid`, `Examples/*-Mobile`, `*-Web`); pages "Navigation", "App bars", "Sheets", "Utilities" | fileKey `SuUWyeGte7QXUqJsl6nhbZ` |
