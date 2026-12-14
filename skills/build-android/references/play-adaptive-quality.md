@@ -11,20 +11,27 @@ Source [PLAYAQ]: https://developer.android.com/blog/posts/google-play-adaptive-q
 Games have separate large-screen rules (companion post).
 
 ## Tiers — what the design must show
+Tier pages re-read 2026-12-14 (AQG tier pages last updated 2026-12-04).
+
 **Tier 3 · Adaptive Ready (mandatory)**
-- Fills the whole window at every size — no letterbox, no compatibility mode, no phone layout floating in the middle.
-- Keeps state through rotation, fold/unfold and resize: scroll position, typed text, selection, media playback (design: same screen and content in every size of a flow; note it in handoff).
-- Works in split screen / multi-window (design a narrow Compact window and a Medium half-screen; nothing essential lost).
+- Fills the whole window at every size — no letterbox, no compatibility mode, no phone layout floating in the middle; content never overflows the window.
+- Keeps state through rotation, fold/unfold and resize (and combinations of them): scroll position, typed text and keyboard state, selection, media playback (design: same screen and content in every size of a flow; note it in handoff).
+- Works in split screen / multi-window and **multi-resume**: keeps updating (playback, new messages, download progress) when it isn't the focused app (design a narrow Compact window and a Medium half-screen; nothing essential lost).
+- **Camera preview** (camera apps and in-app camera) correctly proportioned and oriented in portrait/landscape, folded/unfolded and multi-window; same for media projection.
+- **Basic input support is part of Tier 3:** typing with an external keyboard (switching between physical and on-screen keyboards without relaunch); mouse/trackpad **click** on every clickable element, **select** (radios, checkboxes, text by drag or double-click), **scroll** lists and pickers vertically and horizontally; stylus can select, scroll and **write into text fields** (Android 14+, no on-screen keyboard). Design: every control reachable by click, nothing that only works with a swipe or long press.
 
 **Tier 2 · Adaptive Optimized (badge-eligible)**
-- Responsive **multi-pane** layouts at Medium/Expanded (list-detail, supporting pane, feed) — `references/layout.md`.
-- **No stretched UI** (buttons, inputs, cards, text lines > 60 characters, images).
-- Basic **keyboard, mouse/trackpad, stylus**: visible focus states, hover states on clickable items, keyboard shortcuts for main actions (handoff list), right-click/long-press menus, text fields accept stylus handwriting.
+- Responsive **multi-pane** layouts at Medium/Expanded (list-detail, supporting pane, feed) — `references/layout.md`. May include: navigation rail at the leading edge that expands into a full panel on larger windows, grids whose column count follows the window, text in columns on large screens, trailing panels open by default on desktop sizes and closed on smaller ones.
+- **No stretched UI**: bottom sheets have a max width (not full width on large screens), buttons and text fields don't stretch, small edit menus/modals don't cover the whole screen, images not stretched or cropped, text lines ≤ 60 characters.
+- **Context menus open next to the selected item**; navigation bar → **navigation rail** on large screens; navigation drawer → **expanded navigation rail**; dialogs use the current M3 component.
+- Touch targets ≥ 48dp; custom interactive drawables show a **focus state**.
+- **Keyboard**: Tab and arrow-key navigation through the main flows; shortcuts for common actions (select, cut, copy, paste, undo, redo — handoff list); Space plays/pauses media; Enter sends in chat apps; **Esc** closes modals, dialogs, menus, clears search, exits full-screen/PiP, cancels editing.
+- **Mouse/trackpad**: right-click opens context menus; Ctrl + scroll wheel and pinch zoom content; **hover states** on actionable elements.
 
-**Tier 1 · Adaptive Differentiated (badge-eligible)**
-- **Tabletop** (half-open, hinge horizontal: content top, controls bottom) and **book** (hinge vertical: two pages/panes) postures — `POS` source.
-- **Camera continuity** across fold/unfold.
-- **Interactive picture-in-picture** (media/video/calls).
+**Tier 1 · Adaptive Differentiated (badge-eligible)** — now organised by experience (Desktop, Foldables, Camera & audio, Stylus, Cars, TV, XR, Games, Widgets); pick the ones that fit the app. Foldables:
+- **Tabletop** (half-open, hinge horizontal: content top, controls bottom — e.g. media controls move to the horizontal half; video calls, playback) and **book** (hinge vertical: two pages/panes — long reading) postures — `POS` source.
+- **Camera** preview adjusts to folded/unfolded and supports front and back screen preview.
+- **Interactive picture-in-picture** with custom controls (media/video/calls), entering/exiting in both orientations and multi-window; messaging apps can open attachments in a separate window.
 - **Multi-instance** (open two windows of the app) for media, video, reading, multitasking apps.
 
 ## Store listing (Play) — from April 2027

@@ -42,6 +42,8 @@ Other sources:
 | ST | M3 — Styles: Color (system, roles, choosing a scheme, static, dynamic, advanced, resources), Elevation, Icons, Motion (physics, easing & duration, transitions), Shape, Spacing, Typography — summarised in `m3-styles.md` | https://m3.material.io/styles |
 | CMP | M3 — Components: all 38 pages (overview, specs, guidelines, accessibility tabs) — summarised in `m3-components.md` | https://m3.material.io/components |
 | DT | M3 — Design tokens (overview, how to use tokens) | https://m3.material.io/foundations/design-tokens |
+| DSK | M3 — Desktop (overview, layout, components, interaction; published 2026-11-16) — summarised in `build-android/references/layout.md` § Desktop | https://m3.material.io/foundations/desktop/overview |
+| INP | M3 — Interaction: Selection and Inputs (cursors, hover, secondary click, selection modes; 2026-11-30 / 12-01) | https://m3.material.io/foundations/interaction/inputs |
 | CAR | Android for Cars design guides (81 pages: foundations, UX requirements, templates, components, flows, app types) — summarised in `build-android-car/references/car-rules.md` | https://developer.android.com/design/ui/cars |
 | CARKIT | Car App Templates Design Kit (Figma community, team copy) | https://www.figma.com/design/I7uLEhgf2EOxTsRmEtg3oz |
 | CPG | CarPlay Developer Guide (PDF, dated 2026-10-13): categories, template table, depth limits, item limits, image sizes, widgets — summarised in `build-carplay/references/carplay-rules.md` | https://developer.apple.com/carplay/documentation/CarPlay-App-Programming-Guide.pdf |

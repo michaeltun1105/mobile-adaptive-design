@@ -9,7 +9,7 @@ Read for Phase 1 checks and Phase 2 layout decisions.
 - Recommended aspect ratios for images/surfaces: **16:9, 3:2, 4:3, 1:1, 3:4, 2:3**; keep them consistent. [GRID]
 
 ### Window size classes (decide by width first, then height)
-- Width: **Compact < 600dp** · **Medium 600–839dp** (tablet portrait, unfolded inner display portrait) · **Expanded 840–1199dp** (tablet landscape, unfolded inner display landscape) · **Large 1200–1599dp** · **Extra-large ≥ 1600dp**. Height: Compact < 480 · Medium 480–899 · Expanded ≥ 900. [WSC]
+- Width: **Compact < 600dp** · **Medium 600–839dp** (tablet portrait, unfolded inner display portrait) · **Expanded 840–1199dp** (tablet landscape, unfolded inner display landscape, **phone in landscape**, small desktop windows) · **Large 1200–1599dp** · **Extra-large ≥ 1600dp**. Height: Compact < 480 · Medium 480–899 · Expanded ≥ 900. A phone or open flip phone in landscape is wide but **height Compact** — two panes are not practical there; check height before adding a second pane. [WSC, BP]
 - Classes come from the **window**, not the device; split-screen, windowing and folding change them. Layouts still flex between breakpoints. [WSC, LABC]
 - **Never lock to portrait** (looks like a bug, letterboxing in multitasking). [ADP, POS]
 
@@ -48,6 +48,7 @@ Read for Phase 1 checks and Phase 2 layout decisions.
 - Panes: Compact 1 · Medium 1–2 · Large+ multiple. Think in panes even without splitting. [ADP, POS]
 - Scale type, icons and grid items with the screen (a phone grid of thumbnails becomes cramped on a tablet). Codelab: title → Display large, body → Body large / 24sp, small icons → 40dp. [ADP, LABC]
 - Adapt at component / pane level, not by redrawing whole screens per size, input or posture. [ADP]
+- **Beyond size classes:** the app must also be ready for external monitors, input devices (keyboard, mouse, stylus), viewing distance and posture changes; developers can check these with the media query API, so note in the handoff when a component should change for them (e.g. denser list with a mouse, larger targets at a distance). Reference case study: Pawparrazzi. [ADP]
 
 ### Canonical layouts (M3, read 2026-11-02) [CE, BP, SCF, RTL]
 Start every product view from one of the three examples (all exist in the M3 Design Kit and in Compose / MDC-Android code). All three **mirror in RTL**.
@@ -79,7 +80,7 @@ Start every product view from one of the three examples (all exist in the M3 Des
 | Large / Extra-large | Leading or trailing side (M3 gives no separate rule; follow fixed-and-flexible) | Fixed **412** |
 - Uses **temporary resizing**: after closing/reopening, the pane returns to its default width.
 
-**Three panes** (Extra-large only, uncommon): two panes + a **standard side sheet** as the third (side sheet max **400** wide; fixed panes 412). The navigation rail can stay expanded, collapse or hide. **Never more than three panes.**
+**Three panes** (Extra-large only; M3 recommends 1–3 panes at Extra-large and says to consider three): two panes + a **standard side sheet** as the third (side sheet max **400** wide; fixed panes 412). The navigation rail can stay expanded, collapse or hide. **Never more than three panes.**
 
 **Custom layouts:** build on a canonical example or layer scaffold parts; **levitate** a floating pane for focused tasks (basket, comments, new calendar event).
 
@@ -90,9 +91,20 @@ Start every product view from one of the three examples (all exist in the M3 Des
 ### Large & Extra-large (1200–1599 / ≥ 1600) [BP, SCF]
 - Mainly laptops, desktops, external monitors, Android desktop mode (tablet + keyboard/mouse, phone on a monitor). **Not every product needs them** — build only when the person asks or the product runs on desktop/web.
 - Navigation: navigation rail, **collapsed or expanded** by content amount; the **expanded rail suits Extra-large**; collapse it when space is needed or on deeper pages. Sorting/filtering/secondary navigation = tabs or components **inside the pane**.
-- Panes: **2 usually best**; 1 for dense visual content (video). Fixed-and-flexible: fixed pane **412**. Split-pane: spacer visually centred **even with an expanded rail**. Extra-large may add a third pane (side sheet, see above).
+- Panes: **2 usually best**; 1 for dense visual content (video). Fixed-and-flexible: fixed pane **412**. Split-pane: spacer visually centred **even with an expanded rail**. At Extra-large **consider a third pane** (standard side sheet, see above) when there is supporting content.
 - Margins **24**, spacer **24**, grid **12 columns**. Watch line length (40–60 characters) — use max widths or more columns rather than very long lines.
 - Must adapt down when going split-screen, multi-window or resizing a free-form window.
+
+### Desktop (Chromebook/Googlebook, tablet with keyboard folio, phone on a monitor) [DSK, INP]
+- Desktop windows usually open at **Medium or Large** and can grow to Extra-large; people expect denser layouts that show more at once. Don't just scale a phone layout up.
+- Multi-pane at Medium+ (start from the canonical layouts). A single pane on desktop: **cap and centre the content width**.
+- Components: keep default widths and padding (no full-width buttons or text fields); navigation bar → rail at Medium+, rail expanded by default at Extra-large.
+- **Replace bottom sheets** on desktop: overflow/long-press sheets → **context menu** (right-click); tools/config panels → **side sheet without scrim**; sheets that need a decision → **dialog**. A bottom sheet kept on desktop must be detached from the bottom edge.
+- Carousels: next/previous buttons appear on hover/focus (hero carousels have them built in), plus a **Show all** button nearby; hero/full-screen may add pagination dots; mouse wheel or Shift + wheel scrolls.
+- Drag & drop: dragged state + elevation, translucent dragged item, valid targets highlighted, prohibited cursor on invalid targets, item returns if the drop fails, pointer drag starts instantly; always a single-click alternative (e.g. + button).
+- Zoom & pan: keyboard shortcuts, scroll (Ctrl/Cmd + scroll on pan-first canvases), pinch, and **+ / − buttons**.
+- Secondary actions may appear on hover — never only on hover. Multi-select: Ctrl/Cmd + click, Shift + click range, click + drag, Ctrl/Cmd + A; checkboxes appear on hover when selection is secondary. Refresh: Ctrl/Cmd + R **and** a refresh button.
+- Inputs: show a cursor whenever a mouse is connected (pointer by default, hand on links, resize arrows on resizable edges); a click gives the same feedback as touch (ripple); secondary click opens a context menu; hover shows hover states and tooltips. Faster motion for small, short moves; slower or simpler for large elements.
 
 ### Adaptive design & components [LO]
 - Adaptive ≠ responsive: responsive scales one layout; adaptive customises structure, components and whole layouts for **people** (settings), **devices** (watch → XR) and **usage** (resizing, rotation, switching device).
@@ -138,7 +150,7 @@ Start every product view from one of the three examples (all exist in the M3 Des
   - **Bars** frame the screen: app bar on top (title + 1–2 essential actions), navigation bar at the bottom (3–5 views, compact/medium only). Bars can span one pane or the full window.
   - **Rails** fill the perimeter around panes or float above them: on compact the top/bottom rail region holds toolbars, chat inputs, FABs (the Scaffold page shows a toolbar above a navigation bar, but the Toolbars page forbids showing both together — follow the component rule: toolbar on child screens only); on larger screens the **leading rail** holds the navigation rail and the **trailing rail** can hold a vertical toolbar or supporting controls. In XR rails become orbiters.
   - **Panes** hold content; 1–3 visible. **Fixed** (width doesn't change) or **flexible** (grows/shrinks); every layout needs ≥ 1 flexible pane. Permanent or temporary (dismissible).
-- **Recommended panes:** Compact 1 · Medium **1** (2 allowed) · Expanded **2** (1 for dense content / video) · Large 2 · Extra-large 2 (1 or 3; third = standard side sheet, max 400 wide; never more than 3). [SCF, BP]
+- **Recommended panes:** Compact 1 · Medium **1** (2 allowed) · Expanded **2** (1 for dense content / video) · Large 2 · Extra-large **1–3, consider 3** (third = standard side sheet, max 400 wide; never more than 3). Communication column in M3: "Simple dialog". [SCF, BP]
 - **Two-pane types:** [SCF, BP]
   - **Split-pane**: two flexible panes, **spacer visually centred** — best for foldables. With a rail or drawer, rail + first pane = 50% of the window, second pane = 50%. With a navigation bar or no navigation, each pane 50%.
   - **Fixed-and-flexible**: fixed pane **360dp** at Expanded, **412dp** at Large/Extra-large; either order; the fixed pane is often temporary (side sheet, light list).

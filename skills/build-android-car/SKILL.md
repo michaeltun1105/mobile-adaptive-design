@@ -5,7 +5,7 @@ description: "This skill should be used when the user wants an app on a car scre
 
 # Android for Cars: category → flows → build from templates
 
-Car screens are **assembled from Google's templates**, not drawn freely: Google and car makers own layout, sizes, fonts and most colours; the app supplies content, icons, images and up to 2 accent colours. Order: **Setup → Phase 1 Category & tasks → Phase 2 Flows (approve) → Phase 3 Build → Verify → Report**.
+Car screens are **assembled from Google's templates**, not drawn freely: the library owns layout and default styling (car makers only pick preset layouts); the app supplies content, icons, images, up to 2 accent colours, and may opt in to its own theme (palettes, container colours, size variants, corner radius) — `references/car-rules.md` § Customisation. Order: **Setup → Phase 1 Category & tasks → Phase 2 Flows (approve) → Phase 3 Build → Verify → Report**.
 
 Reply in the person's language (mostly Vietnamese), plain words; one sentence first saying what you'll do. Rules: `references/car-rules.md` (all 81 Android for Cars design pages, read 2026-11-12). Kit facts, sizes and keys: `references/car-kit.md`. Never edit the kit's own components or templates. For Apple CarPlay use `build-carplay`; when both are wanted, compare categories first — the same feature can fit different categories on the two platforms.
 

@@ -1,4 +1,4 @@
-# M3 Components — usage rules (all 38 component pages, read 2026-11-02)
+# M3 Components — usage rules (all 38 component pages read 2026-11-02; Chips, Time pickers and the new Scroll fields re-read 2026-12-14)
 
 Read when choosing, placing or configuring a component. Tag [CMP]. Measurements live in the kit — use kit instances; these notes are the rules the kit can't enforce. Values are Material defaults, never product values.
 
@@ -11,6 +11,7 @@ Read when choosing, placing or configuring a component. Tag [CMP]. Measurements 
 - Baseline list → **expressive list** (standard or segmented style) · baseline menu → **vertical menu** (standard or vibrant).
 - Baseline navigation bar → **flexible navigation bar** (shorter; vertical items on compact, horizontal items on medium).
 - Indeterminate circular progress for short waits → **loading indicator**.
+- Assist and suggestion chips → **XS buttons** (square shape, outlined or elevated) (Aug 2026).
 
 ## App bars
 - Variants: **Search app bar** (home pages where search is key) · **Small** (dense, scrolled) · **Medium flexible** (larger headline, collapses to small on scroll) · **Large flexible** (emphasised headline). Flexible bars: shorter height, subtitle, leading or centred text, headline wraps to 2 lines (**never truncate**), image/logo, filled icon button.
@@ -85,8 +86,9 @@ Read when choosing, placing or configuring a component. Tag [CMP]. Measurements 
 - Multiple selection in a list, sub-selections (parent → children, **indeterminate** when some children selected), on/off on desktop. Box 18 (corner 2), state layer 40, target 48. Label On Surface; the label is tappable too. Checkbox = many options · radio = one option · switch = standalone/verbose settings. Toggling applies immediately.
 
 ## Chips
+- **Expressive (Aug 2026):** two expressive variants, **filter** and **input**. Unselected corner **12**, **selected = fully rounded**; people (avatar) chips fully rounded in both states; icons use **On Surface Variant** (not Primary). **Assist and suggestion chips are baseline only — recommended to become XS buttons** (square, outlined or elevated) in new designs. Compose calls the expressive style "vibrant".
 - **Assist** (smart/contextual action, verb first, e.g. "Add to calendar"; shown after primary content) · **Filter** (nouns, checkmark when selected, multi- or single-select — same behaviour for all sets on a page; can open a menu; alternative to segmented buttons/checkboxes) · **Input** (user-entered items like contacts; trailing remove icon required; editable, reorderable) · **Suggestion** (dynamic suggestions, e.g. replies).
-- Height **32**, corner **8**, icon 18 (avatar 24), padding 16 (8 with icon), **gap ≥ 8**, target ≥ 48; label ≤ **20 characters**, button type style; elevation 0 (elevated only on images/busy backgrounds). Stroke **Outline Variant** — but chips need a second interactivity cue: a label before the group ("Select type"), page context ("Filter results"), **Outline** stroke for 3:1, or an action label/leading icon.
+- Height **32**, baseline corner **8** (expressive: 12 / full when selected), icon 18 (avatar 24), padding 16 (8 with icon), **gap ≥ 8**, target ≥ 48; label ≤ **20 characters**, button type style; elevation 0 (elevated only on images/busy backgrounds). Stroke **Outline Variant** — but chips need a second interactivity cue: a label before the group ("Select type"), page context ("Filter results"), **Outline** stroke for 3:1, or an action label/leading icon.
 - Chips are not buttons: dynamic, appear in sets (buttons ≤ 3 in one arrangement, persistent, linear steps). Rows inline (not vertical lists); overflow wraps or scrolls horizontally — then offer a way to show all (leading filter chip that reflows, or a leading button opening a menu). Trailing icon on compact only if the whole chip does the action; with a separate remove target the chip needs min width 88 (label 42).
 
 ## Date pickers
@@ -95,7 +97,17 @@ Read when choosing, placing or configuring a component. Tag [CMP]. Measurements 
 - Always allow typing the date; format after Enter/blur (no input masks); accept many separators; helper text shows the format (e.g. DD/MM/YYYY). Today and selected dates clearly marked; ranges = start/end selected + connected highlight. Dates ≥ 4.5:1. OK / Cancel; tapping outside dismisses.
 
 ## Time pickers
-- Modal (above a scrim), variants **dial** and **input** (keyboard icon toggles; input must always be reachable). Hours/minutes separate inputs; AM/PM selector only for 12-hour (24-hour set by system). Dial 256, handle 48, targets 48. Landscape puts input and dial side by side; switch orientation or fall back to input rather than scrolling or cropping; no density on the dial. OK / Cancel, tap outside dismisses. Not for granular values (milliseconds).
+- Three variants (Oct 2026): **scroll** (new; compact, built from scroll fields — inline, or in a menu, sheet or modal), **input** (keyboard entry; inline or modal) and **dial** (most engaging, most space — **modal only**). Prefer **inline** so surrounding content stays visible; on touch devices with no room inline, a scroll picker in a menu; modals rarely. Dial and scroll always have a **keyboard icon** to switch to input (back: clock icon → dial, swipe icon → scroll). Expressive styles: higher-contrast hour/minute fields, expressive AM/PM buttons, no "Select time" label.
+- Only when any time down to the minute can be chosen; preset times or intervals → button group, menu or combo box. Not for granular values (milliseconds). Hours/minutes separate fields; AM/PM only for 12-hour (24-hour follows the system: no AM/PM, inner dial 12–23). Dial 256, handle 48, targets 48.
+- Adaptive: scroll and input pickers resize to their container (fields resize evenly); dial swaps to horizontal at larger breakpoints, to the landscape dial when height shrinks, and to scroll/input when height is very limited or zoomed — never scroll or crop the dial; no density on the dial. Modal: container above a scrim, OK confirms, Cancel or scrim tap dismisses; errors under the picker with the invalid field in error colours. Customised type (narrow/large) needs taller scroll fields so neighbouring values stay at least half visible; active and inactive values keep contrast with the field background.
+
+## Scroll fields (new, Nov 2026)
+- Expressive component to pick a value by **scrolling** (or typing): best for numbers and units (distance, weight, temperature), can hold short strings. Finite or infinitely looping; several fields side by side for combined values — **label each field** when they track different values. For time use the time picker; combine with button groups for extra filters.
+- Sizes by digits, with minimum widths: **S 1–2 digits 100dp · M 3 digits 144dp · L 4 digits 186dp**; fields hug content by default, may fill the container or take a fixed size on larger windows (taller and wider there). Avoid 5+ consecutive digits (long scroll) — add intervals or use a text field.
+- Anatomy: container (Surface Container Lowest, Outline), inactive values above/below, active value larger and darker (Primary when selected), cursor. Values snap to the vertical centre; swipe or tap an inactive value to move.
+- Placement: **inline** preferred → **non-modal dialog** when space is tight → modal dialog rarely.
+- Customising: crop inactive values visually so more values are implied; **corner radius ≥ 16dp**.
+- Accessibility: always a way to **type the value** (keyboard toggle button next to the fields; built into scroll time pickers); inactive value targets **≥ 48dp** high (may extend outside the container); keyboard Tab → focus, Space/Enter activates, Up/Down changes value. Errors appear below the fields and highlight the wrong value.
 
 ## Dialogs
 - **Basic** (alerts, quick selection, confirmation; corner **28**, width **280–560**, padding 24, title→body 16, body→actions 24, buttons 8 apart; icon centred with centred title) · **Full-screen** (multi-step tasks with keyboard input or unsaved changes; **compact only** — medium/expanded use a basic dialog; header 56 with **close × as the only navigation**, Save trailing; FAB → full-screen dialog with container transform).

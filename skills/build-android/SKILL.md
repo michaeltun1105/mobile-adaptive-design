@@ -14,7 +14,7 @@ Reply in the person's language (the team mostly writes Vietnamese), plain words 
 ## Read only what the task needs (saves tokens)
 | File | Read when |
 |---|---|
-| `references/layout.md` | Any review or build: grids, margins, panes, navigation, canonical layouts (feed, list-detail, supporting pane, 3 panes), Large/Extra-large, RTL, Expressive, Compact specifics, **layout patterns table** |
+| `references/layout.md` | Any review or build: grids, margins, panes, navigation, canonical layouts (feed, list-detail, supporting pane, 3 panes), Large/Extra-large, Desktop (windows, inputs, bottom-sheet replacements), RTL, Expressive, Compact specifics, **layout patterns table** |
 | `references/components.md` | Importing kit components (keys), text styles, **icon policy** |
 | `references/m3-components.md` | Choosing or configuring any M3 component: what replaces deprecated ones, counts and limits (actions, destinations, tabs, chips), placement per breakpoint, required labels, accessibility rules |
 | `references/m3-styles.md` | Colour-role choice for custom parts, emphasized type, shape scale, elevation levels, icon sizes/targets, motion/transition notes for handoff |
@@ -44,7 +44,7 @@ For a small follow-up ("fix spacing", "đổi icon") read only the file that cov
 - Stretch risk at 600/905 (buttons, inputs, single cards, lines > 60 characters) → max width, column span or reflow.
 - Canonical fit (list-detail, feed, supporting pane, single column) and why; keep the phone hierarchy. Build Compact, Medium, Expanded by default; Large/Extra-large only if asked (desktop/web). Ask about RTL only if the product ships an RTL language.
 - Navigation: bar → rail at Medium single-pane / Expanded; panes per breakpoint; bottom sheet → menu and full-screen dialog → basic dialog at Medium+; reachability (top 25%); CTAs in their content's pane; hinge clear.
-- **Google Play tier** (`references/play-adaptive-quality.md`): does the design reach Tier 3 (fills every window, state kept, split screen), Tier 2 (multi-pane, nothing stretched, focus/hover/keyboard/stylus states), Tier 1 (tabletop/book posture, PiP, multi-instance — only for apps where it fits)? Portrait-locked or fixed-size screens are a blocker (API 37).
+- **Google Play tier** (`references/play-adaptive-quality.md`): does the design reach Tier 3 (fills every window, state kept, split screen, camera preview correct, every control usable by keyboard, mouse click and stylus), Tier 2 (multi-pane, nothing stretched, context menus beside the item, focus/hover states, keyboard navigation and shortcuts), Tier 1 (tabletop/book posture, PiP, multi-instance — only for apps where it fits)? Portrait-locked or fixed-size screens are a blocker (API 37).
 - Edge-to-edge; accessibility (targets ≥ 48, body ≥ 12sp, contrast 4.5:1 / 3:1); **text scaling** risks (skill **check-accessibility**, `references/text-scaling.md`); images (crop, upscale, subject, scrim); icons are Material Symbols if the system says so; auto layout; Expressive fit (Toolbar, Button group, Split button / FAB, Loading indicator; 1–2 hero moments max).
 
 **Report:** one-line verdict incl. **Play tier reached now and what Tier 2 needs** · **Lỗi nghiêm trọng** (numbered, with numbers, fix, source tag) · **Cần chỉnh** · **Đã ổn**. If something blocks the build, ask at most 2 questions (recommended option first) and wait; "làm thử" → take the recommended option and say which.
