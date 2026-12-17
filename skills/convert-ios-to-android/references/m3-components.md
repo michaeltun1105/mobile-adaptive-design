@@ -1,4 +1,4 @@
-# M3 Components — usage rules (all 38 component pages read 2026-11-02; Chips, Time pickers and the new Scroll fields re-read 2026-12-14)
+# M3 Components — usage rules (all 38 component pages read 2026-11-02; Chips, Time pickers and the new Scroll fields re-read 2026-12-14; every page re-checked 2026-12-17 against M3 content of 2026-12-08)
 
 Read when choosing, placing or configuring a component. Tag [CMP]. Measurements live in the kit — use kit instances; these notes are the rules the kit can't enforce. Values are Material defaults, never product values.
 
@@ -176,6 +176,7 @@ Read when choosing, placing or configuring a component. Tag [CMP]. Measurements 
 ## Snackbar
 - Brief, low-priority message about a process, bottom of the screen, **one at a time**, **max one action** (text button) + optional close; never the only way to a core feature. Compact: 48–64 high, up to 2 lines, fixed side/bottom margins; larger: grows horizontally, one line preferred, left- or centre-aligned consistently.
 - Appears **above FABs and docked toolbars** (nudged up), not over navigation or frequent targets; full width only when there's no persistent navigation. No action → auto-dismiss 4–10 s; with action → stays until acted on. Announce politely, don't move or trap focus. Colour: Inverse Surface / Inverse On Surface / Inverse Primary action.
+- **No icons** (needs an icon → use a dialog) and **no styled text or inline links** (needs a link → add the action button). Never stack snackbars: a newer one with updated information **replaces** the outdated one. Don't animate other components (e.g. the FAB) along with the snackbar. After it closes, focus returns to the element that triggered it, or the next logical element if that one is gone.
 
 ## Switch
 - Standalone binary settings that **apply immediately** (no Save); not for opposing options (list vs map → connected button group). Track **52 × 32**, handle 16 → 24 selected → 28 pressed, optional icon 16 in the handle, target 48; inline label always (On Surface). Checkbox = multiple related options, radio = one option, switch = standalone/verbose settings.

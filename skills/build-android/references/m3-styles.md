@@ -1,6 +1,6 @@
 # M3 Styles — colour, type, shape, elevation, icons, motion, spacing
 
-Read when setting up a system, mapping colours/text to components, choosing shapes or icons, or writing motion notes in a handoff. Source: every page and tab of m3.material.io → Styles (read 2026-11-02). Tag [ST]. Values are Material defaults, never product values — product values come from the saved system.
+Read when setting up a system, mapping colours/text to components, choosing shapes or icons, or writing motion notes in a handoff. Source: every page and tab of m3.material.io → Styles (read 2026-11-02; re-checked 2026-12-17 against M3 content of 2026-12-08 — no rule changes). Tag [ST]. Values are Material defaults, never product values — product values come from the saved system.
 
 ## Colour
 **How it works.** One **source colour** (wallpaper, in-app content, or hand-picked brand) → MCU algorithm → 5 key colours (primary, secondary, tertiary, neutral, neutral variant) → tonal palettes (tones 0–100) → tones assigned to **26+ colour roles** for Light and Dark. Tone sets contrast: tones ~40 apart ≈ 3:1, far apart (e.g. 30 vs 98) ≈ 7:1. **HCT ≠ HSL** — never compare HSL lightness to HCT tone.
